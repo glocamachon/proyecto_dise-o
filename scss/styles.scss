@@ -1,0 +1,378 @@
+/* scss/styles.scss */
+$green-dark: #5b882f;
+$green-mid: #81af37;
+$brown: #8d562d;
+$white: #ffffff;
+$muted: #f4f6f3;
+$radius: 12px;
+$shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+$font-stack: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: $font-stack;
+  background: $muted;
+  color: #222;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Navbar */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.main-nav a,
+.main-nav button {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.main-nav a:hover,
+.main-nav button:hover {
+  color: $green-dark;
+}
+
+/* Navbar responsive */
+.nav-toggle {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+.logo {
+  width: 40%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 50%;
+}
+
+/* Buttons */
+.btn {
+  background: $green-dark;
+  color: $white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: $green-mid;
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn-outline:hover {
+  background: $green-mid;
+  color: $white;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(
+    90deg,
+    rgba(91, 136, 47, 0.06),
+    rgba(141, 86, 45, 0.02)
+  );
+  padding: 2rem 0;
+  border-radius: $radius;
+  margin-top: 1rem;
+}
+.hero .container {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hero-left {
+  flex: 1;
+}
+.hero-left h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: $green-dark;
+}
+.hero-left p {
+  margin-bottom: 1rem;
+}
+.search {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+}
+.search input {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: border 0.2s;
+}
+.search input:focus {
+  border-color: $green-dark;
+}
+.search button {
+  padding: 0.7rem;
+  border-radius: 0 8px 8px 0;
+  border: none;
+  background: $green-mid;
+  color: $white;
+  cursor: pointer;
+  font-weight: 500;
+}
+.search button:hover {
+  background: $green-dark;
+}
+
+/* Grid de productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.card {
+  background: $white;
+  padding: 1rem;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.price {
+  font-weight: 700;
+  color: $green-dark;
+}
+.product-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+/* Forms */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-family: $font-stack;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: $green-dark;
+  box-shadow: 0 0 5px rgba(91, 136, 47, 0.3);
+  outline: none;
+}
+label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius;
+  margin-top: 1rem;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+.carousel-item {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+.carousel img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.carousel-prev,
+.carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.carousel-prev {
+  left: 10px;
+}
+.carousel-next {
+  right: 10px;
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1rem;
+  z-index: 1000;
+}
+.modal.open {
+  display: flex;
+}
+.modal-content {
+  background: $white;
+  padding: 2rem;
+  border-radius: $radius;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: $shadow;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #555;
+}
+.modal-close:hover {
+  color: $green-dark;
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  background: $green-dark;
+  color: $white;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+}
+
+.crud-table th,
+.crud-table td {
+  border: 1px solid $brown;
+  padding: 8px;
+  text-align: center;
+}
+
+.crud-table th {
+  background-color: $white;
+}
+
+.crud-table img {
+  border-radius: 6px;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero .container {
+    flex-direction: column;
+  }
+  .search {
+    max-width: 100%;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .main-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: $white;
+    border-radius: 8px;
+    box-shadow: $shadow;
+    padding: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .main-nav a,
+  .main-nav button {
+    margin: 0.5rem 0;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .logo {
+    width: 90%;
+  }
+
+  .logo img {
+    width: 70%;
+  }
+}

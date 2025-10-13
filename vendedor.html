@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EcoMarket — Panel Vendedor</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <img src="assets/logo/logo_sin_fondo.png" alt="EcoMarket Logo" />
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+          ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="vendedor.html">Panel Vendedor</a>
+          <a href="reseñas.html">Reseñas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container seller-panel">
+      <h1>Panel del Vendedor</h1>
+      <form id="sellerForm" class="card form-card">
+        <h3>Crear / Editar producto</h3>
+        <input type="hidden" id="editId" />
+        <label
+          >Nombre
+          <input id="prodName" required />
+        </label>
+        <label
+          >Categoría
+          <input id="prodCategory" required />
+        </label>
+        <label
+          >Precio
+          <input id="prodPrice" type="number" min="0" step="0.01" required />
+        </label>
+        <label
+          >Imagen (URL en assets)
+          <input id="prodImage" placeholder="assets/product-10.jpg" />
+        </label>
+        <label
+          >Descripción
+          <textarea id="prodDesc"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Guardar</button>
+          <button type="button" id="clearBtn" class="btn-outline">
+            Limpiar
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
