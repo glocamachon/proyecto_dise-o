@@ -20,9 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const products = [
-    { id: 1, name: 'Jabón de lavanda', price: 4500, image: 'assets/productos/producto-1.jpeg' },
-    { id: 2, name: 'Bolsa reciclada', price: 1200, image: 'assets/productos/producto-2.jpeg' },
-    { id: 3, name: 'Miel orgánica', price: 3000, image: 'assets/productos/producto-3.jpeg' }
+    { id: 1, name: 'Jabón de lavanda', price: 4500, image: '../assets/productos/producto-1.jpeg' },
+    { id: 2, name: 'Bolsa reciclada', price: 1200, image: '../assets/productos/producto-2.jpeg' },
+    { id: 3, name: 'Miel orgánica', price: 3000, image: '../assets/productos/producto-3.jpeg' }
   ];
 
   const catalogGrid = document.getElementById("catalogGrid");
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h4>${p.name}</h4>
             <p class="price">₡${p.price.toLocaleString()}</p>
             <div class="product-actions">
-              <button class="btn" data-id="${p.id}">Agregar al carrito</button>
+              <button class="button" data-id="${p.id}">Agregar al carrito</button>
             </div>
           </div>
         `;
@@ -52,40 +52,28 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCatalog(products);
   }
 
-  let cart = [];
-  const cartCount = document.getElementById('cart-count');
-  const cartItems = document.getElementById('cartItems2');
-  const cartTotal = document.getElementById('cartTotal2');
+  const catalogGridAdmin = document.getElementById("catalogGridAdmin");
+  if (catalogGridAdmin) {
+    function renderCatalog(productsList) {
+      catalogGridAdmin.innerHTML = "";
 
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(".btn[data-id]")) {
-      const id = parseInt(e.target.dataset.id);
-      const product = products.find((p) => p.id === id);
-      if (!product) return;
+      productsList.forEach((p) => {
+        const card = document.createElement("div");
+        card.classList.add("card", "product-card");
 
-      cart.push(product);
-      updateCart();
-    }
-  });
-
-  function updateCart() {
-    if (cartCount) cartCount.textContent = cart.length;
-    if (cartItems && cartTotal) {
-      cartItems.innerHTML = "";
-      let total = 0;
-
-      cart.forEach((item) => {
-        const div = document.createElement("div");
-        div.classList.add("cart-item");
-        div.innerHTML = `
-          <p>${item.name} - ₡${item.price.toLocaleString()}</p>
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div class="product-info">
+            <h4>${p.name}</h4>
+            <p class="price">₡${p.price.toLocaleString()}</p>
+          </div>
         `;
-        cartItems.appendChild(div);
-        total += item.price;
-      });
 
-      cartTotal.textContent = `₡${total.toLocaleString()}`;
+        catalogGridAdmin.appendChild(card);
+      });
     }
+
+    renderCatalog(products);
   }
 
   const reviewsList = document.getElementById("reviewsList");
