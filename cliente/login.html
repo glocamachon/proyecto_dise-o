@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoMarket — Iniciar Sesión</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-container">
+      <div class="login-form">
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="ejemplo@correo.com" />
+
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="********" />
+
+          <button type="submit" class="login-button">Entrar</button>
+        </form>
+        <p>
+          ¿No tienes cuenta?
+          <a href="./register.html">Regístrate aquí</a>
+        </p>
+      </div>
+
+      <div class="login-image">
+        <img src="../assets/logo/logo_imagen.png" alt="EcoMarket Logo" />
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.location.href = "home_cliente.html";
+      });
+    </script>
+  </body>
+</html>

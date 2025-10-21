@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EcoMarket — Catálogo</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./home_cliente.html" class="logo">
+          <img src="../assets/logo/logo_sin_fondo.png" alt="EcoMarket Logo" />
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+          ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+          <a href="./home_cliente.html">Inicio</a>
+          <a href="./catalogo.html">Catálogo</a>
+          <a href="./reseñas.html">Mis Reseñas</a>
+          <a href="./login.html">Cerrar sesión</a>
+
+          <button id="cartBtn" class="button">
+            Carrito (<span id="cart-count">0</span>)
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <h1>Catálogo de Productos</h1>
+      <div id="catalogGrid" class="grid"></div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
